@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método 7 Dias - Transformação Garantida</title>
+    
+    <!-- Meta tags para SEO -->
+    <meta name="description" content="Transforme sua semana com o Método 7 Dias - um programa direto, prático e estruturado para resultados rápidos.">
+    <meta name="keywords" content="método 7 dias, produtividade, desenvolvimento pessoal, mentalidade financeira">
+    
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonte Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === RESET E CONFIGURAÇÕES GLOBAIS === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4f46e5;
+            --primary-light: #6366f1;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: var(--text-dark);
+        }
+
+        /* === ANIMAÇÃO DE INTRODUÇÃO === */
+        .intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #ffffff;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .intro-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, var(--primary-light), var(--primary-color));
+            border-radius: 50%;
+            opacity: 0;
+            filter: blur(1px);
+            animation: particleGather 1.8s ease-out forwards;
+        }
+
+        @keyframes particleGather {
+            0% {
+                opacity: 0;
+                transform: translate(var(--start-x), var(--start-y)) scale(0.3);
+            }
+            40% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        .vortex {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.3), transparent 70%);
+            opacity: 0;
+            animation: vortexPulse 2s ease-in-out forwards;
+            filter: blur(20px);
+        }
+
+        @keyframes vortexPulse {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(0deg);
+            }
+            50% {
+                opacity: 0.6;
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.8) rotate(360deg);
+            }
+        }
+
+        .cut-line {
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.8);
+            opacity: 0;
+            animation: cutLine 0.8s 1.5s ease-out forwards;
+        }
+
+        @keyframes cutLine {
+            0% {
+                opacity: 0;
+                width: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                width: 100%;
+            }
+        }
+
+        /* POSICIONAMENTO DO TEXTO PRINCIPAL - MAIS ABAIXO */
+        .main-text {
+            position: absolute;
+            font-size: clamp(28px, 7vw, 64px);
+            font-weight: 900;
+            color: var(--primary-color);
+            opacity: 0;
+            filter: blur(20px);
+            animation: textReveal 1.2s 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            text-shadow: 0 0 0 rgba(79, 70, 229, 0);
+            text-align: center;
+            padding: 0 20px;
+            bottom: 20%; /* Ajustado para ficar mais abaixo */
+            left: 50%;
+            transform: translateX(-50%) translateY(30px);
+            width: 100%;
+        }
+
+        @keyframes textReveal {
+            0% {
+                opacity: 0;
+                filter: blur(20px);
+                transform: translateX(-50%) translateY(30px);
+            }
+            70% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateX(-50%) translateY(0);
+            }
+            85% {
+                text-shadow: 0 0 40px rgba(79, 70, 229, 0.6),
+                             0 0 80px rgba(79, 70, 229, 0.4);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateX(-50%) translateY(0);
+                text-shadow: 0 0 0 rgba(79, 70, 229, 0);
+            }
+        }
+
+        .subtitle {
+            position: absolute;
+            bottom: 15%; /* Ajustado para ficar mais abaixo */
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(12px, 2vw, 20px);
+            font-weight: 700;
+            color: var(--primary-light);
+            opacity: 0;
+            animation: subtitleFade 0.8s 3.2s ease-out forwards;
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+            text-align: center;
+            width: 100%;
+        }
+
+        @keyframes subtitleFade {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            100% {
+                opacity: 0.7;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Imagem do ebook na intro - POSIÇÃO MAIS BAIXA */
+        .intro-ebook {
+            position: absolute;
+            width: 220px; /* Ligeiramente maior para melhor visualização */
+            max-width: 45vw;
+            opacity: 0;
+            animation: ebookFade 1s 2.5s ease-out forwards;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            top: 30%; /* Posicionada mais baixa na tela */
+            left: 50%;
+            transform: translate(-50%, -50%) translateY(30px);
+            z-index: 5;
+        }
+
+        @keyframes ebookFade {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) translateY(30px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) translateY(0) scale(1);
+            }
+        }
+
+        .glow-overlay {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.15), transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: glowPulse 1s 3.4s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes glowPulse {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.2);
+            }
+        }
+
+        /* === CONTEÚDO PRINCIPAL === */
+        .main-content {
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+        }
+
+        .slide {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+
+        .slide.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cover-shadow {
+            box-shadow: 0 20px 40px rgba(0,0,0,.15);
+        }
+        
+        .book-container {
+            position: relative;
+            width: 224px;
+            margin: 0 auto 32px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .book-cover {
+            width: 224px;
+            border-radius: 8px;
+            transition: all 0.6s ease;
+            display: block;
+        }
+        
+        .book-page {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) rotateY(-90deg);
+            width: 224px;
+            background: #fffdf6;
+            padding: 20px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.15);
+            border-radius: 6px;
+            border: 1px solid #e4dbc3;
+            opacity: 0;
+            transform-origin: center center;
+            transition: all 0.6s ease;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .book-container:hover .book-cover {
+            transform: rotateY(90deg);
+            opacity: 0;
+        }
+
+        .book-container:hover .book-page {
+            opacity: 1;
+            transform: translateX(-50%) rotateY(0deg);
+            pointer-events: auto;
+        }
+
+        .book-page::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to right, #d1c9b8, transparent);
+            border-radius: 6px 0 0 6px;
+        }
+
+        .book-page h1 {
+            font-family: "Georgia", serif;
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: #3d2f1e;
+            line-height: 1.3;
+        }
+
+        .book-page h2 {
+            font-family: "Georgia", serif;
+            font-size: 12px;
+            margin-top: 14px;
+            margin-bottom: 6px;
+            color: #4a3b28;
+        }
+
+        .book-page p {
+            font-family: "Georgia", serif;
+            font-size: 10px;
+            line-height: 1.5;
+            text-align: justify;
+            color: #3a3225;
+            margin-bottom: 8px;
+        }
+
+        .book-page .emoji {
+            font-size: 12px;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        /* === MOBILE FIRST APPROACH === */
+        /* Ajustes gerais para mobile */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header mobile */
+        .mobile-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(79, 70, 229, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1rem;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .mobile-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            padding: 2rem 1.5rem;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .mobile-nav-links {
+            margin-top: 2rem;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            padding: 0.75rem 0;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .mobile-nav-link:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Ajustes para o efeito do livro em mobile */
+        .book-container-mobile {
+            position: relative;
+            width: 180px;
+            margin: 0 auto 2rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .book-cover-mobile {
+            width: 180px;
+            border-radius: 8px;
+            transition: all 0.6s ease;
+            display: block;
+        }
+        
+        .book-page-mobile {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) rotateY(-90deg);
+            width: 180px;
+            background: #fffdf6;
+            padding: 16px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.15);
+            border-radius: 6px;
+            border: 1px solid #e4dbc3;
+            opacity: 0;
+            transform-origin: center center;
+            transition: all 0.6s ease;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .book-container-mobile.active .book-cover-mobile {
+            transform: rotateY(90deg);
+            opacity: 0;
+        }
+
+        .book-container-mobile.active .book-page-mobile {
+            opacity: 1;
+            transform: translateX(-50%) rotateY(0deg);
+            pointer-events: auto;
+        }
+
+        .book-page-mobile::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to right, #d1c9b8, transparent);
+            border-radius: 6px 0 0 6px;
+        }
+
+        .book-page-mobile h1 {
+            font-family: "Georgia", serif;
+            font-size: 12px;
+            margin-bottom: 10px;
+            color: #3d2f1e;
+            line-height: 1.3;
+        }
+
+        .book-page-mobile h2 {
+            font-family: "Georgia", serif;
+            font-size: 11px;
+            margin-top: 12px;
+            margin-bottom: 6px;
+            color: #4a3b28;
+        }
+
+        .book-page-mobile p {
+            font-family: "Georgia", serif;
+            font-size: 9px;
+            line-height: 1.4;
+            text-align: justify;
+            color: #3a3225;
+            margin-bottom: 8px;
+        }
+
+        .book-page-mobile .emoji {
+            font-size: 10px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* Botão de WhatsApp flutuante para mobile */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 99;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        /* Acessibilidade - foco visível */
+        a:focus, button:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* Melhorias de performance */
+        .will-change-transform {
+            will-change: transform;
+        }
+
+        /* === MEDIA QUERIES === */
+        /* Mobile (até 640px) */
+        @media (max-width: 640px) {
+            .book-container {
+                width: 180px;
+            }
+            
+            .book-cover,
+            .book-page {
+                width: 180px;
+            }
+
+            .book-page {
+                padding: 16px;
+                left: 50%;
+                transform: translateX(-50%) rotateY(-90deg);
+            }
+
+            .book-container:hover .book-page {
+                transform: translateX(-50%) rotateY(0deg);
+            }
+
+            .book-page h1 {
+                font-size: 12px;
+            }
+
+            .book-page h2 {
+                font-size: 11px;
+            }
+
+            .book-page p {
+                font-size: 9px;
+            }
+
+            .mobile-header {
+                display: flex;
+            }
+
+            /* Ajustes de espaçamento para mobile */
+            .py-12 {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+
+            .py-20 {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+
+            .mb-8 {
+                margin-bottom: 1.5rem;
+            }
+
+            .mb-10 {
+                margin-bottom: 2rem;
+            }
+
+            .mb-14 {
+                margin-bottom: 3rem;
+            }
+
+            /* Grid de benefícios em coluna única */
+            .grid-cols-1 {
+                grid-template-columns: 1fr;
+            }
+
+            .gap-6 {
+                gap: 1.5rem;
+            }
+
+            /* Ajuste de tamanhos de fonte */
+            .text-3xl {
+                font-size: 1.75rem;
+            }
+
+            .text-4xl {
+                font-size: 2rem;
+            }
+
+            .text-5xl {
+                font-size: 2.25rem;
+            }
+
+            /* Ajuste de padding em cards */
+            .p-6 {
+                padding: 1.25rem;
+            }
+
+            .p-8 {
+                padding: 1.5rem;
+            }
+
+            /* Ajuste de botões */
+            .px-6 {
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+
+            .py-3 {
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+            }
+
+            /* Ajustes específicos para a intro em mobile */
+            .intro-ebook {
+                width: 180px;
+                top: 25%; /* Mais baixo em mobile */
+            }
+
+            .main-text {
+                font-size: clamp(24px, 6vw, 48px);
+                bottom: 15%; /* Mais baixo em mobile */
+            }
+
+            .subtitle {
+                bottom: 10%; /* Mais baixo em mobile */
+                font-size: clamp(10px, 1.8vw, 16px);
+            }
+        }
+
+        /* Tablet (641px a 768px) */
+        @media (min-width: 641px) and (max-width: 768px) {
+            .book-container {
+                width: 200px;
+            }
+            
+            .book-cover,
+            .book-page {
+                width: 200px;
+            }
+
+            .book-page h1 {
+                font-size: 13px;
+            }
+
+            .book-page h2 {
+                font-size: 11px;
+            }
+
+            .book-page p {
+                font-size: 9.5px;
+            }
+
+            /* Ajustes para a intro em tablet */
+            .intro-ebook {
+                width: 200px;
+                top: 28%; /* Mais baixo em tablet */
+            }
+
+            .main-text {
+                bottom: 18%; /* Mais baixo em tablet */
+            }
+
+            .subtitle {
+                bottom: 13%; /* Mais baixo em tablet */
+            }
+        }
+
+        /* Desktop (acima de 768px) */
+        @media (min-width: 769px) {
+            .mobile-header {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+
+<!-- INTRO SCREEN -->
+<div class="intro-screen" id="introScreen" aria-label="Tela de introdução">
+    <div class="intro-container">
+        <div class="vortex" aria-hidden="true"></div>
+        <div class="cut-line" aria-hidden="true"></div>
+        <div class="glow-overlay" aria-hidden="true"></div>
+        
+        <!-- NOVA IMAGEM DO EBOOK - POSIÇÃO MAIS BAIXA -->
+        <img src="https://i.postimg.cc/1zYP4fM4/ebook.png" 
+             alt="Capa do ebook Método 7 Dias" 
+             class="intro-ebook">
+        
+        <!-- Texto "Método 7 Dias" MAIS ABAIXO da capa do ebook -->
+        <h1 class="main-text">Método 7 Dias</h1>
+        <p class="subtitle">TRANSFORMAÇÃO GARANTIDA</p>
+    </div>
+</div>
+
+<!-- MOBILE HEADER -->
+<header class="mobile-header">
+    <div class="mobile-logo">Método 7 Dias</div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+        ☰
+    </button>
+</header>
+
+<!-- MOBILE NAVIGATION -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fechar menu">×</button>
+    <div class="mobile-nav-links">
+        <a href="#beneficios" class="mobile-nav-link">Benefícios</a>
+        <a href="#sobre" class="mobile-nav-link">Sobre</a>
+        <a href="#jornada" class="mobile-nav-link">Jornada</a>
+        <a href="#contato" class="mobile-nav-link">Contato</a>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main-content" id="mainContent">
+
+<!-- HERO SECTION -->
+<section class="w-full py-12 md:py-20 text-center bg-gradient-to-br from-indigo-600 to-indigo-800 text-white">
+    <div class="container">
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Método <span class="text-indigo-100">7 Dias</span></h1>
+        <p class="text-lg md:text-xl text-indigo-100 max-w-xl mx-auto mb-8">Transforme sua semana com um método direto, prático e replicável.</p>
+
+        <!-- Container do livro - versão mobile -->
+        <div class="book-container-mobile md:hidden">
+            <img src="https://i.postimg.cc/1zYP4fM4/ebook.png" 
+                 alt="Capa do Método 7 Dias"
+                 class="book-cover-mobile cover-shadow">
+            
+            <div class="book-page-mobile">
+                <h1>⛵ O Jogo da Estratégia: Da Esperança à Certeza</h1>
+
+                <h2>1. Campo de Batalha</h2>
+                <p>
+                    <strong>Sorte:</strong> "Tomara que viralize."<br>
+                    <strong>Estratégia:</strong> estudar mercado e público real.
+                </p>
+
+                <h2>2. Destino Preciso</h2>
+                <p>
+                    <strong>Sorte:</strong> "Vou tentar tudo."<br>
+                    <strong>Estratégia:</strong> metas SMART.
+                </p>
+
+                <h2>3. Crie Pontes</h2>
+                <p>
+                    <strong>Sorte:</strong> "Vou postar."<br>
+                    <strong>Estratégia:</strong> plano com táticas claras.
+                </p>
+
+                <h2>4. Mensure e Ajuste</h2>
+                <p>
+                    <strong>Sorte:</strong> "Acho que funciona."<br>
+                    <strong>Estratégia:</strong> análise de métricas.
+                </p>
+
+                <p class="emoji">✨ A sorte espera; a estratégia constrói.</p>
+            </div>
+        </div>
+
+        <!-- Container do livro - versão desktop -->
+        <div class="book-container hidden md:block">
+            <img src="https://i.postimg.cc/1zYP4fM4/ebook.png" 
+                 alt="Capa do Método 7 Dias"
+                 class="book-cover cover-shadow">
+            
+            <div class="book-page">
+                <h1>⛵ O Jogo da Estratégia: Da Esperança à Certeza</h1>
+
+                <h2>1. Campo de Batalha</h2>
+                <p>
+                    <strong>Sorte:</strong> "Tomara que viralize."<br>
+                    <strong>Estratégia:</strong> estudar mercado e público real.
+                </p>
+
+                <h2>2. Destino Preciso</h2>
+                <p>
+                    <strong>Sorte:</strong> "Vou tentar tudo."<br>
+                    <strong>Estratégia:</strong> metas SMART.
+                </p>
+
+                <h2>3. Crie Pontes</h2>
+                <p>
+                    <strong>Sorte:</strong> "Vou postar."<br>
+                    <strong>Estratégia:</strong> plano com táticas claras.
+                </p>
+
+                <h2>4. Mensure e Ajuste</h2>
+                <p>
+                    <strong>Sorte:</strong> "Acho que funciona."<br>
+                    <strong>Estratégia:</strong> análise de métricas.
+                </p>
+
+                <p class="emoji">✨ A sorte espera; a estratégia constrói.</p>
+            </div>
+        </div>
+
+        <a href="#beneficios" 
+           class="mt-8 md:mt-10 inline-block bg-white text-indigo-600 px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold shadow-lg hover:bg-gray-50 transition focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-700">
+           Ver Apresentação
+        </a>
+    </div>
+</section>
+
+<!-- BENEFÍCIOS (SLIDE 1) -->
+<section id="beneficios" class="py-12 md:py-20 slide">
+    <div class="container">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 md:mb-14 text-gray-900">O que você conquista em 7 dias</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 max-w-6xl mx-auto">
+
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border-t-4 border-indigo-500 text-center">
+                <div class="text-4xl md:text-5xl mb-3">⚡</div>
+                <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-2">Produtividade Máxima</h3>
+                <p class="text-sm md:text-base text-gray-600">Foque só no que importa de verdade.</p>
+            </div>
+
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border-t-4 border-indigo-500 text-center">
+                <div class="text-4xl md:text-5xl mb-3">💰</div>
+                <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-2">Mentalidade Financeira</h3>
+                <p class="text-sm md:text-base text-gray-600">Crie hábitos que mudam seu jogo.</p>
+            </div>
+
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border-t-4 border-indigo-500 text-center">
+                <div class="text-4xl md:text-5xl mb-3">🧠</div>
+                <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-2">Desenvolvimento Pessoal</h3>
+                <p class="text-sm md:text-base text-gray-600">Aprimore sua mentalidade em uma semana.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SOBRE (SLIDE 2) -->
+<section id="sobre" class="py-12 md:py-20 slide bg-gray-50">
+    <div class="container">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Sobre o Método 7 Dias</h2>
+            <p class="text-base md:text-lg text-gray-700">
+                Um programa direto, prático e estruturado para quem quer resultados rápidos.
+                Todos os dias você segue uma micro-tarefa estratégica.  
+                Simples, leve e extremamente eficiente.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 7 DIAS (SLIDE 3) -->
+<section id="jornada" class="py-12 md:py-20 slide">
+    <div class="container">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 md:mb-12 text-gray-900">Sua Jornada de 7 Dias</h2>
+
+        <div class="max-w-3xl mx-auto space-y-4 md:space-y-6 text-gray-700">
+
+            <div class="p-4 md:p-6 bg-white shadow-lg rounded-xl border-l-4 border-indigo-500">
+                <strong>Dia 1 —</strong> Encontre sua ideia e público certo.
+            </div>
+
+            <div class="p-4 md:p-6 bg-white shadow-lg rounded-xl border-l-4 border-indigo-500">
+                <strong>Dia 2 —</strong> Crie seu produto digital simples e validado.
+            </div>
+
+            <div class="p-4 md:p-6 bg-white shadow-lg rounded-xl border-l-4 border-indigo-500">
+                <strong>Dia 3 —</strong> Monte o funil automático de vendas.
+            </div>
+
+            <div class="p-4 md:p-6 bg-white shadow-lg rounded-xl border-l-4 border-indigo-500">
+                <strong>Dia 4 —</strong> Crie conteúdo estratégico que atrai clientes.
+            </div>
+
+            <div class="p-4 md:p-6 bg-white shadow-lg rounded-xl border-l-4 border-indigo-500">
+                <strong>Dia 5 —</strong> Gere tráfego simples e barato.
+            </div>
+
+            <div class="p-4 md:p-6 bg-white shadow-lg rounded-xl border-l-4 border-indigo-500">
+                <strong>Dia 6 —</strong> Faça o lançamento rápido.
+            </div>
+
+            <div class="p-4 md:p-6 bg-white shadow-lg rounded-xl border-l-4 border-indigo-500">
+                <strong>Dia 7 —</strong> Escale e otimize suas vendas.
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FEEDBACK & CONTATO -->
+<section id="contato" class="py-12 md:py-16 bg-white slide">
+    <div class="container">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Dúvidas ou Feedback?</h2>
+            <p class="text-sm md:text-base text-gray-600 mb-8">Entre em contato comigo no WhatsApp. Estou aqui para te ajudar!</p>
+            
+            <a href="https://wa.me/5564931402410" 
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold shadow-lg transition text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-green-300 focus:ring-offset-2">
+                <svg class="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+                Chamar no WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- BOTÃO FLUTUANTE WHATSAPP (MOBILE) -->
+<a href="https://wa.me/5564931402410" 
+   target="_blank"
+   rel="noopener noreferrer"
+   class="whatsapp-float md:hidden"
+   aria-label="Entrar em contato via WhatsApp">
+    <svg fill="currentColor" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+</a>
+
+<!-- FOOTER -->
+<footer class="py-6 bg-gray-800 text-center">
+    <div class="container">
+        <p class="text-gray-500 text-xs md:text-sm">&copy; 2025 Método 7 Dias — Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<script>
+    // Criar partículas para a intro
+    function createParticles() {
+        const container = document.querySelector('.intro-container');
+        const particleCount = window.innerWidth < 640 ? 20 : 30;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const angle = (Math.PI * 2 * i) / particleCount;
+            const distance = 250 + Math.random() * 150;
+            const startX = Math.cos(angle) * distance;
+            const startY = Math.sin(angle) * distance;
+            
+            particle.style.setProperty('--start-x', `${startX}px`);
+            particle.style.setProperty('--start-y', `${startY}px`);
+            particle.style.animationDelay = `${i * 0.05}s`;
+            
+            container.appendChild(particle);
+        }
+    }
+
+    // Inicializar intro
+    createParticles();
+
+    // Esconder intro e mostrar conteúdo principal
+    setTimeout(() => {
+        document.getElementById('introScreen').classList.add('hidden');
+        document.getElementById('mainContent').classList.add('visible');
+        
+        // Adicionar foco para acessibilidade após a intro
+        document.querySelector('a[href="#beneficios"]').focus();
+    }, 4500);
+
+    // Animação dos slides ao rolar
+    const slides = document.querySelectorAll('.slide');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.classList.add('show');
+            }
+        });
+    }, { threshold: 0.2 });
+
+    slides.forEach(slide => observer.observe(slide));
+
+    // Smooth scroll para links internos
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                // Fechar menu mobile após clicar em um link
+                closeMobileMenu();
+            }
+        });
+    });
+
+    // Funcionalidade do menu mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+
+    function openMobileMenu() {
+        mobileNav.classList.add('active');
+        mobileNavOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+        mobileNav.classList.remove('active');
+        mobileNavOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    mobileMenuBtn.addEventListener('click', openMobileMenu);
+    mobileNavClose.addEventListener('click', closeMobileMenu);
+    mobileNavOverlay.addEventListener('click', closeMobileMenu);
+
+    // Funcionalidade do livro em mobile (touch)
+    const bookContainerMobile = document.querySelector('.book-container-mobile');
+    
+    if (bookContainerMobile) {
+        bookContainerMobile.addEventListener('click', function() {
+            this.classList.toggle('active');
+        });
+        
+        // Para evitar conflito com hover em dispositivos que suportam hover
+        if (window.matchMedia("(hover: hover)").matches) {
+            bookContainerMobile.addEventListener('mouseenter', function() {
+                this.classList.add('active');
+            });
+            
+            bookContainerMobile.addEventListener('mouseleave', function() {
+                this.classList.remove('active');
+            });
+        }
+    }
+
+    // Prevenir zoom em inputs em iOS
+    document.addEventListener('touchstart', function() {}, {passive: true});
+</script>
+
+</body>
+</html>
